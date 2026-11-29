@@ -97,9 +97,9 @@ function ShortenForm({
             id="long-url"
             maxLength={2048}
             onChange={(event) => setLongUrl(event.target.value)}
-            placeholder="https://example.com/your-long-link"
+            placeholder="example.com/your-long-link"
             required
-            type="url"
+            type="text"
             value={longUrl}
           />
         </div>

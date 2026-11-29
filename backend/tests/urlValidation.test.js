@@ -5,12 +5,15 @@ import { validateCustomAlias, validateDestinationUrl } from "../src/utils/urlVal
 test("accepts and normalizes HTTP and HTTPS destinations", () => {
   assert.equal(validateDestinationUrl("https://example.com/path"), "https://example.com/path");
   assert.equal(validateDestinationUrl(" http://example.com "), "http://example.com/");
+  assert.equal(validateDestinationUrl("example.com/path"), "https://example.com/path");
+  assert.equal(validateDestinationUrl("localhost:3000/dashboard"), "https://localhost:3000/dashboard");
+  assert.equal(validateDestinationUrl("127.0.0.1:3000/dashboard"), "https://127.0.0.1:3000/dashboard");
+  assert.equal(validateDestinationUrl("//example.com/path"), "https://example.com/path");
 });
 
 test("rejects malformed, non-HTTP, credential-bearing, and oversized destinations", () => {
   for (const value of [
     "",
-    "example.com",
     "javascript:alert(1)",
     "ftp://example.com/file",
     "https://user:pass@example.com/",

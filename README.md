@@ -138,15 +138,12 @@ changed with `PUBLIC_SHORT_URL_BASE`.
 If a valid Bearer token is supplied, the new link is saved to that account;
 without a token, shortening remains anonymous.
 
-Only absolute HTTP and HTTPS destinations are accepted; embedded credentials
-are rejected. Creation does not fetch destination content. It resolves DNS
-records and rejects hostnames if any resolved address is not publicly
-routable. Localhost names, internal-only suffixes, and private, loopback,
-link-local, shared, reserved, and multicast IPv4/IPv6 ranges are also rejected.
-DNS is checked during creation rather than on every redirect to keep the
-redirect path fast. Because the redirect is sent to the visitor's browser, a
-later DNS change can affect what that browser resolves; the API itself never
-fetches the destination.
+HTTP and HTTPS destinations are accepted, including localhost, private IP
+addresses, and internal hostnames. Users may enter a URL with or without a
+scheme; scheme-less destinations default to HTTPS. Embedded credentials and
+non-HTTP protocols are rejected. Creation does not fetch destination content
+or resolve its DNS address. The browser follows the saved destination, so DNS
+changes and private-network reachability depend on the visitor's environment.
 
 Generated codes use seven characters chosen from a 62-character alphabet
 (uppercase letters, lowercase letters, and digits), giving `62^7` =
