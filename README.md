@@ -3,7 +3,7 @@
 Shortly is a MERN application for creating and managing short links and viewing
 their click analytics. Phases 1-5 establish the workspace, MongoDB-backed link
 creator, secure redirects, accounts, owner-scoped link management, per-link
-analytics, and downloadable QR codes. Phase 6 adds password-protected,
+analytics, and downloadable QR codes. Phase 6 adds password Protected,
 expiring, click-limited, and one-time-use links.
 
 ## Architecture
